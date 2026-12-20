@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GateCraft (Lite) — Digital Logic Simulator</title>
+  <meta name="description" content="Place and wire logic gates, simulate feedback circuits like an SR latch, save and load circuits as JSON.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b1220'/%3E%3Cpath d='M3 4h4a4 4 0 010 8H3z' fill='none' stroke='%2339ff9a' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Gate<span>Craft</span> <small>Lite</small></h1>
+      <output id="status" role="status" aria-live="polite">Pick a gate, click the board to place it. Drag from an output pin (right) to an input pin (left) to wire.</output>
+    </header>
+
+    <div class="bar" role="toolbar" aria-label="Simulation controls">
+      <div class="group">
+        <button type="button" id="play" class="primary" aria-pressed="false">▶ Play</button>
+        <button type="button" id="step">Step</button>
+        <button type="button" id="reset-sim" title="Set every wire back to 0 and tick 0">Reset</button>
+        <label class="speed">Speed <input type="range" id="speed" min="1" max="20" value="4" aria-describedby="speed-out"> <output id="speed-out">4 ticks/s</output></label>
+        <span class="tick">tick <b id="tick">0</b></span>
+      </div>
+      <div class="group">
+        <label class="preset">Presets
+          <select id="preset" aria-label="Load a preset circuit">
+            <option value="">Choose…</option>
+          </select>
+        </label>
+        <button type="button" id="load-preset">Load</button>
+        <button type="button" id="export">Export JSON</button>
+        <label class="file-btn">Import JSON <input type="file" id="import" accept="application/json,.json" hidden></label>
+        <button type="button" id="clear" class="danger">Clear board</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <aside class="palette" aria-label="Components">
+        <h2>Components</h2>
+        <div id="palette" class="palette-list" role="group" aria-label="Choose a component to place"></div>
+        <button type="button" id="tool-select" aria-pressed="true">Select / move</button>
+        <button type="button" id="delete" disabled>Delete selected</button>
+        <ul class="help">
+          <li>Click an <b>INPUT</b> switch to flip it</li>
+          <li>Click a <b>wire</b> to delete it</li>
+          <li>Drag a gate to move it</li>
+          <li><kbd>Del</kbd> deletes the selection, <kbd>Esc</kbd> cancels</li>
+        </ul>
+      </aside>
+
+      <section class="board-wrap" aria-label="Circuit board">
+        <svg id="board" viewBox="0 0 960 520" role="application" aria-label="Logic circuit workspace"></svg>
+      </section>
+    </div>
+
+    <footer><span class="swatch high"></span> HIGH (1) <span class="swatch low"></span> LOW (0) · Vanilla HTML · CSS · JS · Script Wars 2026</footer>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
