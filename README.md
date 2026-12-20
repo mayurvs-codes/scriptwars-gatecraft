@@ -4,7 +4,11 @@ Script Wars 2026 · Task 05 · Pure vanilla HTML, CSS and JavaScript (SVG render
 
 **Live demo:** https://mayurvs-codes.github.io/scriptwars-gatecraft/  
 
-![Screenshot](docs/screenshot.png)
+**Screenshots:**
+
+| SR latch holding Q=1 after S returns to 0 | Half-adder preset |
+|---|---|
+| ![SR latch](docs/sr-latch-held.png) | ![Half adder](docs/half-adder.png) |
 
 
 ## What it does
