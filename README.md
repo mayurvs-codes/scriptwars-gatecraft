@@ -2,8 +2,10 @@
 
 Script Wars 2026 · Task 05 · Pure vanilla HTML, CSS and JavaScript (SVG rendering). No libraries.
 
-**Live demo:** _add URL after deploy_  
-**Screenshots:** see `docs/`
+**Live demo:** https://mayurvs-codes.github.io/scriptwars-gatecraft/  
+
+![Screenshot](docs/screenshot.png)
+
 
 ## What it does
 - **Workspace (checkpoint 1):** a fixed 24×13 grid. Place, drag, wire and delete **AND, OR, NOT, XOR, INPUT (toggle switch) and LED**. Bonus parts: NAND, NOR, CLOCK.
